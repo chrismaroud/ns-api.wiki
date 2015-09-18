@@ -12,52 +12,51 @@ todo
 
 ## Step 3. Use the API
 ```java
-    NsApi api = new NsApiImpl("username", "password");
+NsApi api = new NsApiImpl("username", "password");
 
-    //print out stations
+//print out stations
 
-    for (Station station : api.getStations()){
-        System.out.printf("Station ID %s, Name: %s, GPS location: %s\n", 
-                          station.getId(),
-                          station.getName(), 
-                          station.getLocation()); 
+for (Station station : api.getStations()){
+    System.out.printf("Station ID %s, Name: %s, GPS location: %s\n", 
+                      station.getId(),
+                      station.getName(), 
+                      station.getLocation()); 
+}
+
+
+// get departure info
+
+for (Departure departure : api.getDepartures("ut")){
+    if (departure.isDelayed()){
+        System.out.printf("Train to %s scheduled at %tH:%tM is delayed by %d minutes.", 
+                          departure.getFinalDestination(),
+                          departure.getDepartureTime(),
+                          departure.getDepartureTime(),
+                          departure.getDelayInMinutes());
     }
-
-
-    // get departure info
-
-    for (Departure departure : api.getDepartures("ut")){
-        if (departure.isDelayed()){
-            System.out.printf("Train to %s scheduled at %tH:%tM is delayed by %d minutes.", 
-                              departure.getFinalDestination(),
-                              departure.getDepartureTime(),
-                              departure.getDepartureTime(),
-                              departure.getDelayInMinutes());
-        }
-        if (departure.isCancelled()){
-           System.out.printf("Train to %s scheduled at %tH:%tM has been cancelled.", 
-                              departure.getFinalDestination(),
-                               departure.getDepartureTime(),
-                              departure.getDepartureTime());
+    if (departure.isCancelled()){
+        System.out.printf("Train to %s scheduled at %tH:%tM has been cancelled.", 
+                          departure.getFinalDestination(),
+                          departure.getDepartureTime(),
+                          departure.getDepartureTime());
     }
+}
+//get interruptions
 
+Interruptions interruptions = api.getInterruptions()
+            .includeCurrentInterruptions(true)
+            .includePlannedInterruptions(false)
+            .stationId("htnc")
+            .getInterruptions();
 
-    //get interruptions
-
-    Interruptions interruptions = api.getInterruptions()
-                .includeCurrentInterruptions(true)
-                .includePlannedInterruptions(false)
-                .stationId("htnc")
-                .getInterruptions();
-
-    for (Interruption scheduledInterruption : interruptions.getScheduledInterruptions()){
-        System.out.printf("Scheduled interruption: %s: %s", 
-                          scheduledInterruption.getRoute(), 
-                          scheduledInterruption.getAdvice());
-    }
-    for (Interruption unscheduledInterruption : interruptions.getUnscheduledInterruptions()){
-        System.out.printf("Unscheduled interruption: %s: %s", 
-                          unscheduledInterruption.getRoute(), 
-                          unscheduledInterruption.getReason());
-    }
+for (Interruption scheduledInterruption : interruptions.getScheduledInterruptions()){
+    System.out.printf("Scheduled interruption: %s: %s", 
+                      scheduledInterruption.getRoute(), 
+                      scheduledInterruption.getAdvice());
+}
+for (Interruption unscheduledInterruption : interruptions.getUnscheduledInterruptions()){
+    System.out.printf("Unscheduled interruption: %s: %s", 
+                      unscheduledInterruption.getRoute(), 
+                      unscheduledInterruption.getReason());
+}
 ```
