@@ -4,13 +4,17 @@ The NS provides a set of [public REST services](http://www.ns.nl/api/api) for no
 
 # Getting started
 
-## Step 1. Request access to the public NS REST services
+### Step 1. Request access to the public NS REST services
 Submit the access request form [here](https://www.ns.nl/ews-aanvraagformulier/). An username and password will be emailed to you immediately after.
 
-## Step 2. Add ns-api to your project
-todo
+### Step 2. Add ns-api to your project
+Gradle:
 
-## Step 3. Use the API
+Maven:
+
+Or download the latest release here: 
+
+### Step 3. Use the API
 ```java
 NsApi api = new NsApiImpl("username", "password");
 
@@ -59,4 +63,7 @@ for (Interruption unscheduledInterruption : interruptions.getUnscheduledInterrup
                       unscheduledInterruption.getRoute(), 
                       unscheduledInterruption.getReason());
 }
+
 ```
+# Continue reading
+Bugs and feature request can be logged [here](/chrismaroud/ns-api/issues)
